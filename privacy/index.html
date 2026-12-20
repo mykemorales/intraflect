@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy policy · Intraflect</title>
 <meta name="description" content="How Intraflect handles your recordings, transcripts, reflections and photos.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23252322'/%3E%3Ccircle cx='12' cy='9.5' r='2.5' fill='%23F1EED6'/%3E%3Crect x='9.5' y='13.5' width='5' height='10' rx='2.5' fill='%23F1EED6'/%3E%3Crect x='17.5' y='7' width='5' height='18' rx='2.5' fill='%23F1EED6'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/brand/favicon.png">
+<link rel="apple-touch-icon" href="../assets/brand/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
@@ -64,6 +65,9 @@ a { color: inherit; }
 .mark { text-decoration: none; }
 .back { font-size: 15px; color: var(--muted); text-decoration: none; }
 .back:hover { color: var(--ink); }
+.wordmark { display: block; width: 120px; height: 21px; background: currentColor;
+  -webkit-mask: url("../assets/brand/wordmark.png") center / contain no-repeat;
+          mask: url("../assets/brand/wordmark.png") center / contain no-repeat; }
 </style>
 </head>
 <body>
@@ -71,8 +75,8 @@ a { color: inherit; }
   <header>
     <div class="top">
     <a class="mark" href="../" aria-label="Intraflect home">
-      <svg width="20" height="28" viewBox="0 0 20 28" aria-hidden="true"><circle cx="4" cy="4" r="4" fill="currentColor"/><rect x="0" y="10" width="8" height="16" rx="4" fill="currentColor"/><rect x="12" y="0" width="8" height="28" rx="4" fill="currentColor"/></svg>
-      intraflect
+      <svg width="19.6" height="28" viewBox="0 0 30 42.8" aria-hidden="true"><circle cx="5" cy="9.64" r="5" fill="currentColor"/><rect x="0" y="18.1" width="10" height="20" rx="5" fill="currentColor"/><rect x="20" y="0" width="10" height="42.8" rx="5" fill="currentColor"/></svg>
+      <span class="wordmark" aria-hidden="true"></span>
     </a>
     <a class="back" href="../">Back to home</a>
     </div>
@@ -103,7 +107,7 @@ a { color: inherit; }
         <thead><tr><th>What</th><th>Why</th></tr></thead>
         <tbody>
           <tr><td>Voice recordings</td><td>So you can play back your check-ins and so they can be transcribed.</td></tr>
-          <tr><td>Transcripts</td><td>To show your words and to write the reflection and the question for tomorrow.</td></tr>
+          <tr><td>Transcripts</td><td>To show your words and to write the reflection and the question for your next check-in.</td></tr>
           <tr><td>Reflections and questions</td><td>To show them to you, and to build your weekly reflection.</td></tr>
           <tr><td>Photos (optional)</td><td>To show yesterday's photo at your next check-in. Skippable, and you can turn it off.</td></tr>
           <tr><td>Account ID</td><td>An anonymous identifier created on first launch, so your entries stay yours. We don't ask for your name or email in the app.</td></tr>
