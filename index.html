@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Intraflect · A daily encounter with yourself</title>
-<meta name="description" content="Intraflect is a private, audio-first reflection app. Speak for a few minutes, get a short reflection and one question for tomorrow, and see how you change over time.">
+<meta name="description" content="Intraflect is a private, audio-first reflection app. Speak for a few minutes, get a short reflection and one question for your next check-in, and see how you change over time.">
 <meta property="og:title" content="Intraflect · A daily encounter with yourself">
 <meta property="og:description" content="A few minutes to hear yourself, understand where you are, and recognise how you're changing over time.">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 /* ------------------------------------------------------------------
    Intraflect design foundations, as built in the app.
    Neutrals carry everything. Four accents, one meaning each:
-   orange = mic is live · blue = the question for tomorrow
+   orange = mic is live · blue = the question for the next check-in
    lime = something that recurred · green = saved and private
 ------------------------------------------------------------------- */
 
@@ -132,6 +132,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 .phone-shot { width: 320px; aspect-ratio: auto; position: relative; }
 .phone-shot picture, .phone-shot img { display: block; width: 100%; height: auto; }
 .phone-shot img { border-radius: 39px; aspect-ratio: 1179 / 2556; background: #FBFBFB; }
+.step .phone-shot::after { top: 15px; height: 21px; }
 .phone-shot::after { /* dynamic island */
   content: ""; position: absolute; top: 18px; left: 50%; width: 29%; height: 26px;
   transform: translateX(-50%); background: #0E0D0C; border-radius: 99px;
@@ -314,7 +315,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
       <div class="hero-copy">
         <p class="eyebrow"><span class="pill" aria-hidden="true"></span>A daily encounter with yourself</p>
         <h1 id="hero-title">A few minutes to hear yourself.</h1>
-        <p class="lede">Speak freely about what's on your mind. <strong>Intraflect listens, reflects back what it heard, and gives you one question to carry into tomorrow.</strong> Over time, you'll see how you're changing.</p>
+        <p class="lede">Say what's on your mind and walk away clearer. <strong>Intraflect reflects back what you actually said, so you can see it plainly, and leaves you one question for your next check-in.</strong> Week by week, your own voice, words and photos show you how you're changing.</p>
         <div class="cta-row">
           <a class="btn btn-primary js-get" href="#beta">
             <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><rect x="4" y="0" width="8" height="12" rx="4" fill="currentColor"/><path d="M1 8.5a7 7 0 0 0 14 0M8 15.5V18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
@@ -322,15 +323,15 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
           </a>
           <a class="btn btn-ghost" href="#how">See how it works</a>
         </div>
-        <p class="cta-note js-get-note">Free for iPhone · Beta starts late December</p>
+        <p class="cta-note js-get-note">Private by default · Beta starts late December</p>
       </div>
 
       <div class="hero-visual">
-        <!-- Screen: Today / Home (real app screen, rendered at 3x) -->
+        <!-- Screen: Today / Home (current app, rendered at 3x) -->
         <div class="phone phone-shot">
           <picture>
-            <source srcset="assets/today-screen.webp" type="image/webp">
-            <img src="assets/today-screen.png" width="1179" height="2556" alt="The Intraflect Today screen: today's check-in photo, a short reflection on what was said, and one question carried into tomorrow." fetchpriority="high" decoding="async">
+            <source srcset="assets/screens/today.webp" type="image/webp">
+            <img src="assets/screens/today.jpg" width="1179" height="2556" alt="The Intraflect Today screen: yesterday's photo, the question you left yourself, and a Check in button." fetchpriority="high" decoding="async">
           </picture>
         </div>
       </div>
@@ -343,8 +344,8 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
       <h2 id="promise-title">Journaling asks you to write. Most of us think out loud.</h2>
       <div class="promise-body">
         <p>Blank pages, prompts and streaks turn reflection into homework. So most journals end up abandoned by February.</p>
-        <p><strong>Intraflect is quieter than that.</strong> You talk for two to four minutes, the way you'd talk to a friend on a walk. No typing, no performing, nothing to keep up.</p>
-        <p>What you get back is short and specific: what you actually said, noticed, and one question worth sleeping on. <strong>You stay the main character.</strong> The AI just helps you listen.</p>
+        <p><strong>Intraflect is quieter than that.</strong> You talk for a few minutes, or as long as you need, the way you'd talk to a friend on a walk. No blank page, no performing, nothing to keep up.</p>
+        <p>What you get back is short and specific: what you actually said, noticed, and one question to take into your next check-in. <strong>You stay the main character.</strong> The AI just helps you listen.</p>
       </div>
     </div>
   </section>
@@ -360,84 +361,46 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
       <div class="steps">
         <!-- 1 Speak -->
         <article class="step">
-          <div class="phone" role="img" aria-label="Recording screen: a live microphone dot, a timer at 2:14, a level meter, and the prompt for today.">
-            <div class="screen">
-              <div class="s-top">
-                <span class="s-close" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-                <span class="rec-head"><span class="rec-dot"></span>Recording</span>
-                <span style="width:28px"></span>
-              </div>
-              <div class="rec-time">2:14</div>
-              <div class="meter" aria-hidden="true">
-                <i style="--h:18;--d:100;--s:.6"></i><i style="--h:34;--d:600;--s:.5"></i><i style="--h:58;--d:300;--s:.45"></i><i style="--h:80;--d:900;--s:.6"></i><i style="--h:46;--d:200;--s:.4"></i><i style="--h:68;--d:700;--s:.55"></i><i style="--h:88;--d:400;--s:.5"></i><i style="--h:52;--d:1100;--s:.6"></i><i style="--h:30;--d:500;--s:.5"></i><i style="--h:44;--d:800;--s:.45"></i><i style="--h:22;--d:0;--s:.6"></i>
-              </div>
-              <p class="rec-prompt">What's taking up the most space in your head today?</p>
-              <div class="rec-controls">
-                <span class="rec-ctrl" aria-hidden="true"><svg width="12" height="14" viewBox="0 0 12 14"><rect x="1" y="1" width="3.5" height="12" rx="1.5" fill="currentColor"/><rect x="7.5" y="1" width="3.5" height="12" rx="1.5" fill="currentColor"/></svg></span>
-                <span class="rec-finish" aria-hidden="true"><span></span></span>
-                <span class="rec-ctrl" aria-hidden="true" style="visibility:hidden"></span>
-              </div>
-            </div>
+          <div class="phone phone-shot">
+          <picture>
+            <source srcset="assets/screens/record.webp" type="image/webp">
+            <img src="assets/screens/record.jpg" width="720" height="1561" alt="Recording screen: yesterday's photo at the top, the question for today, a timer at 2:14 and your voice rising as dots, with Pause and Done." loading="lazy" decoding="async">
+          </picture>
           </div>
           <div class="step-copy">
             <span class="step-num"><span class="bar" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Speak</span>
             <h3>Say what's on your mind</h3>
-            <p>Open the app, see yesterday's photo and a gentle prompt, and talk. Pause when you need to. There's no time limit and no right answer.</p>
+            <p>Open the app, see yesterday's photo and the question you left yourself, and talk. Pause when you need to. There's no time limit and no right answer. Can't talk right now? Write instead.</p>
           </div>
         </article>
 
         <!-- 2 Reflect -->
         <article class="step">
-          <div class="phone" role="img" aria-label="Reflection screen: a short observation about what was said, and a blue card with one question for tomorrow.">
-            <div class="screen">
-              <div class="s-top"><span>Your reflection</span><span>Today</span></div>
-              <div class="s-stack" style="margin-top:18px">
-                <div class="s-card">
-                  <span class="s-label">What I heard</span>
-                  <p style="font-size:14px;line-height:20px">You came back to the call with your sister twice, both times right after talking about work. It sounded like the call stayed with you more than the deadline did.</p>
-                </div>
-                <div class="s-qcard">
-                  <span class="s-label s-blue">For tomorrow</span>
-                  <p>What would you say to her if the deadline weren't there?</p>
-                </div>
-                <div style="display:flex;gap:8px">
-                  <span class="s-card" style="flex:1;align-items:center;padding:10px;border-radius:99px;font-weight:500">Edit</span>
-                  <span class="s-card" style="flex:1;align-items:center;padding:10px;border-radius:99px;font-weight:500">Dismiss</span>
-                </div>
-              </div>
-              <div class="s-btn">Keep this question</div>
-            </div>
+          <div class="phone phone-shot">
+          <picture>
+            <source srcset="assets/screens/reflection.webp" type="image/webp">
+            <img src="assets/screens/reflection.jpg" width="720" height="1561" alt="Reflection screen: your own words first, then a short reflection on what you said, and one question for your next check-in that you can edit or dismiss." loading="lazy" decoding="async">
+          </picture>
           </div>
           <div class="step-copy">
             <span class="step-num"><span class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Reflect</span>
             <h3>Hear it back, briefly</h3>
-            <p>A short reflection grounded in your own words, never advice or a diagnosis. Then one question to carry into tomorrow. Keep it, edit it, or let it go.</p>
+            <p>Your own words come first, then a short reflection on them, never advice or a diagnosis. Then one question to carry into your next check-in. Keep it, edit it, or let it go.</p>
           </div>
         </article>
 
         <!-- 3 Return -->
         <article class="step">
-          <div class="phone" role="img" aria-label="Journey screen: this week's recurring themes as lime chips, and a list of past check-ins with photos.">
-            <div class="screen">
-              <p class="j-title">Journey</p>
-              <div class="s-stack" style="margin-top:14px;gap:10px">
-                <div class="j-week">
-                  <span class="s-label">This week kept coming back to</span>
-                  <div class="chips"><span class="chip">your sister</span><span class="chip">rest</span><span class="chip">saying no</span></div>
-                </div>
-                <div>
-                  <div class="j-row"><span class="j-thumb"></span><span class="j-text"><b>Monday</b><span>"I think I'm tired of being the reliable one"</span></span></div>
-                  <div class="j-row"><span class="j-thumb b"></span><span class="j-text"><b>Sunday</b><span>"The walk helped more than I expected"</span></span></div>
-                  <div class="j-row"><span class="j-thumb c"></span><span class="j-text"><b>Friday</b><span>"Finally said no to the extra project"</span></span></div>
-                </div>
-              </div>
-              <div class="tabbar"><span>Today</span><span class="on">Journey</span><span>You</span></div>
-            </div>
+          <div class="phone phone-shot">
+          <picture>
+            <source srcset="assets/screens/journey.webp" type="image/webp">
+            <img src="assets/screens/journey.jpg" width="720" height="1561" alt="Journey screen: this week's check-ins by day, each with the start of what was said, its length and that day's photo, and a link to the weekly reflection." loading="lazy" decoding="async">
+          </picture>
           </div>
           <div class="step-copy">
             <span class="step-num"><span class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Return</span>
             <h3>Meet yesterday's you</h3>
-            <p>Take an optional photo and it greets you at your next check-in. Your archive keeps your voice, your words and your face, so you can notice what's changing.</p>
+            <p>Take an optional photo and it greets you at your next check-in. Your journey keeps your voice, your words and your face, and each week a short reflection shows what kept coming up.</p>
           </div>
         </article>
       </div>
@@ -508,7 +471,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
     <div class="wrap">
       <svg width="25" height="36" viewBox="0 0 30 42.8" aria-hidden="true"><circle cx="5" cy="9.64" r="5" fill="currentColor"/><rect x="0" y="18.1" width="10" height="20" rx="5" fill="currentColor"/><rect x="20" y="0" width="10" height="42.8" rx="5" fill="currentColor"/></svg>
       <h2 id="final-title">Start hearing yourself this winter.</h2>
-      <p class="js-final-copy">We're inviting a small group to try Intraflect for two weeks from late December. It's free, on iPhone, and your honest feedback shapes what it becomes.</p>
+      <p class="js-final-copy">We're inviting a small group to try Intraflect for two weeks from late December. It's free during the beta, and your honest feedback shapes what it becomes.</p>
       <div class="cta-row">
         <!-- ↓ Replace this href with your signup form link -->
         <a class="btn btn-primary js-get js-signup" href="https://forms.example.com/intraflect-beta">
@@ -542,9 +505,9 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
       if (label) label.textContent = "Download on the App Store";
       else a.textContent = "Download";
     });
-    document.querySelectorAll(".js-get-note").forEach(function (n) { n.textContent = "Free for iPhone"; });
+    document.querySelectorAll(".js-get-note").forEach(function (n) { n.textContent = "Private by default"; });
     var copy = document.querySelector(".js-final-copy");
-    if (copy) copy.textContent = "A few minutes a day, whenever you want them. Free on iPhone.";
+    if (copy) copy.textContent = "A few minutes, whenever you want them.";
   } else {
     /* During the beta, the top buttons scroll to the signup section. */
     document.querySelectorAll(".js-get:not(.js-signup)").forEach(function (a) { a.href = "#beta"; });
