@@ -157,6 +157,7 @@ html { scroll-padding-top: 96px; }
 .phone-shot { width: 320px; aspect-ratio: auto; position: relative; }
 .phone-shot picture, .phone-shot img { display: block; width: 100%; height: auto; }
 .phone-shot img { border-radius: 39px; aspect-ratio: 1179 / 2556; background: #FBFBFB; }
+.phone-shot video { display: block; width: 100%; height: auto; border-radius: 39px; aspect-ratio: 720 / 1562; background: #FBFBFB; object-fit: cover; }
 .step .phone-shot::after { top: 15px; height: 21px; }
 .phone-shot::after { /* dynamic island */
   content: ""; position: absolute; top: 18px; left: 50%; width: 29%; height: 26px;
@@ -388,10 +389,11 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
         <!-- 1 Speak -->
         <article class="step">
           <div class="phone phone-shot">
-          <picture>
-            <source srcset="assets/screens/record.webp" type="image/webp">
-            <img src="assets/screens/record.jpg" width="720" height="1561" alt="Recording screen: yesterday's photo at the top, the question for today, a timer at 2:14 and your voice rising as dots, with Pause and Done." loading="lazy" decoding="async">
-          </picture>
+          <video class="js-screen-video" width="720" height="1562" muted loop playsinline preload="none" poster="assets/screens/record.jpg"
+                 aria-label="Recording screen: yesterday's photo at the top, the question for today, the timer counting from 2:14, and dots rising and settling with the voice, with Pause and Done.">
+            <source src="assets/screens/record.webm" type='video/webm; codecs="vp9"'>
+            <source src="assets/screens/record.mp4" type="video/mp4">
+          </video>
           </div>
           <div class="step-copy">
             <span class="step-num"><span class="bar" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Speak</span>
@@ -403,10 +405,11 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
         <!-- 2 Reflect -->
         <article class="step">
           <div class="phone phone-shot">
-          <picture>
-            <source srcset="assets/screens/reflection.webp" type="image/webp">
-            <img src="assets/screens/reflection.jpg" width="720" height="1561" alt="Reflection screen: your own words first, then a short reflection on what you said, and one question for your next check-in that you can edit or dismiss." loading="lazy" decoding="async">
-          </picture>
+          <video class="js-screen-video" width="720" height="1562" muted loop playsinline preload="none" poster="assets/screens/reflection.jpg"
+                 aria-label="Reflection screen: your own words at the top, then a short reflection on what you said appearing line by line, then one question for your next check-in that you can edit or dismiss, and Continue.">
+            <source src="assets/screens/reflection.mp4" type="video/mp4">
+            <source src="assets/screens/reflection.webm" type='video/webm; codecs="vp9"'>
+          </video>
           </div>
           <div class="step-copy">
             <span class="step-num"><span class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Reflect</span>
@@ -418,10 +421,11 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
         <!-- 3 Return -->
         <article class="step">
           <div class="phone phone-shot">
-          <picture>
-            <source srcset="assets/screens/journey.webp" type="image/webp">
-            <img src="assets/screens/journey.jpg" width="720" height="1561" alt="Journey screen: this week's check-ins by day, each with the start of what was said, its length and that day's photo, and a link to the weekly reflection." loading="lazy" decoding="async">
-          </picture>
+          <video class="js-screen-video" width="720" height="1562" muted loop playsinline preload="none" poster="assets/screens/journey.jpg"
+                 aria-label="Journey screen: today's check-in, with today's photo, slides in at the top of this week's list, the earlier days move down, and the count goes from 7 to 8 check-ins.">
+            <source src="assets/screens/journey.mp4" type="video/mp4">
+            <source src="assets/screens/journey.webm" type='video/webm; codecs="vp9"'>
+          </video>
           </div>
           <div class="step-copy">
             <span class="step-num"><span class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Return</span>
@@ -559,6 +563,24 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
     }, { passive: true });
     nav.addEventListener("focusin", function () { nav.classList.remove("is-hidden"); });  // keyboard users always see it
     update();
+  })();
+</script>
+<script>
+  /* Screen videos: play only while on screen, and not at all for people who prefer reduced motion
+     (they see the still poster frame instead). */
+  (function () {
+    var videos = document.querySelectorAll(".js-screen-video");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!videos.length || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting && !reduce.matches) { v.preload = "auto"; var p = v.play(); if (p) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.25 });
+    videos.forEach(function (v) { io.observe(v); });
+    reduce.addEventListener && reduce.addEventListener("change", function () { if (reduce.matches) videos.forEach(function (v) { v.pause(); }); });
   })();
 </script>
 </body>
