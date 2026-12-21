@@ -277,7 +277,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 
 /* ---------- Motion ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes assemble { from { opacity: 0; transform: translateY(10px) scaleY(0.6); } to { opacity: 1; transform: none; } }
+@keyframes write { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-6px); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; } }
 @keyframes level { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(var(--s, 0.55)); } }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 .hero-copy > * { animation: rise 560ms var(--ease-out) both; }
@@ -285,9 +285,21 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 .hero-copy > *:nth-child(3) { animation-delay: 140ms; }
 .hero-copy > *:nth-child(4) { animation-delay: 200ms; }
 .hero-visual .phone { animation: rise 560ms var(--ease-out) 120ms both; }
-.brand .m1 { animation: assemble 560ms var(--ease-out) both; transform-box: fill-box; transform-origin: bottom; }
-.brand .m2 { animation: assemble 560ms var(--ease-out) 70ms both; transform-box: fill-box; transform-origin: bottom; }
-.brand .m3 { animation: assemble 560ms var(--ease-out) 140ms both; transform-box: fill-box; transform-origin: bottom; }
+/* Logo arrival, matching the app's Today screen: the two lines rise out of their base with a
+   slight spring (about 5% past full height), then the dot lands a little large and settles with
+   one small bounce. The easings are sampled from the app's springs. */
+@keyframes mark-rise { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes mark-dot-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mark-dot-settle { from { transform: scale(1.32); } to { transform: none; } }
+.brand .m2, .brand .m3 { transform-box: fill-box; animation: mark-rise 613ms var(--ease-out) both; }
+.brand .m3 { animation-delay: 90ms; }
+.brand .m1 { transform-box: fill-box; transform-origin: center;
+  animation: mark-dot-in 110ms var(--ease-out) 470ms both, mark-dot-settle 701ms var(--ease-out) 540ms both; }
+@supports (animation-timing-function: linear(0, 1)) {
+  .brand .m2, .brand .m3 { animation-timing-function: linear(0.000, 0.034, 0.117, 0.228, 0.352, 0.477, 0.595, 0.701, 0.792, 0.867, 0.928, 0.973, 1.006, 1.028, 1.041, 1.047, 1.049, 1.047, 1.043, 1.037, 1.031, 1.025, 1.019, 1.014, 1.010, 1.006, 1.003, 1.001, 1.000, 0.999, 0.998, 0.998, 0.998, 0.998, 0.998, 0.998, 1.000); }
+  .brand .m1 { animation-timing-function: var(--ease-out), linear(0.000, 0.090, 0.302, 0.561, 0.809, 1.008, 1.141, 1.208, 1.218, 1.190, 1.140, 1.082, 1.030, 0.990, 0.964, 0.953, 0.953, 0.961, 0.973, 0.985, 0.996, 1.004, 1.009, 1.011, 1.010, 1.008, 1.005, 1.003, 1.000, 0.999, 0.998, 0.998, 0.998, 0.998, 0.999, 1.000, 1.000); }
+}
+.brand .wordmark { animation: write 720ms var(--ease-out) 420ms both; }  /* the word follows the mark, left to right */
 .meter i { animation: level 1.4s linear infinite; animation-delay: calc(var(--d) * -1ms); }
 .rec-dot { animation: blink 1.6s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
@@ -322,8 +334,14 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Intraflect home">
-      <svg width="21" height="30" viewBox="0 0 30 42.8" aria-hidden="true">
-        <circle class="m1" cx="5" cy="9.64" r="5" fill="currentColor"/><rect class="m2" x="0" y="18.1" width="10" height="20" rx="5" fill="currentColor"/><rect class="m3" x="20" y="0" width="10" height="42.8" rx="5" fill="currentColor"/>
+      <svg width="21" height="30" viewBox="0 0 30 42.8" aria-hidden="true" style="overflow: visible">
+        <defs>
+          <clipPath id="mark-slot-stem"><rect x="0" y="16.1" width="10" height="22"/></clipPath>
+          <clipPath id="mark-slot-tall"><rect x="20" y="-4.28" width="10" height="47.08"/></clipPath>
+        </defs>
+        <circle class="m1" cx="5" cy="9.64" r="5" fill="currentColor"/>
+        <g clip-path="url(#mark-slot-stem)"><rect class="m2" x="0" y="18.1" width="10" height="20" rx="5" fill="currentColor"/></g>
+        <g clip-path="url(#mark-slot-tall)"><rect class="m3" x="20" y="0" width="10" height="42.8" rx="5" fill="currentColor"/></g>
       </svg>
       <span class="wordmark" aria-hidden="true"></span>
     </a>
