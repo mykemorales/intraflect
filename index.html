@@ -128,7 +128,6 @@ html { scroll-padding-top: 96px; }
 .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
 .hero-copy { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .eyebrow { font-size: 15px; line-height: 22px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
-.eyebrow .pill { width: 22px; height: 8px; border-radius: 99px; background: var(--ink); }
 .hero h1 { font-size: clamp(44px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -0.04em; }
 .hero .lede { font-size: 21px; line-height: 31px; color: var(--muted); max-width: 30ch; }
 .hero .lede strong { color: var(--ink); font-weight: 500; }
@@ -358,7 +357,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
   <section class="hero" aria-labelledby="hero-title" style="padding-top:40px">
     <div class="wrap">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="pill" aria-hidden="true"></span>A daily encounter with yourself</p>
+        <p class="eyebrow">A daily encounter with yourself</p>
         <h1 id="hero-title">A few minutes to hear yourself.</h1>
         <p class="lede">Say what's on your mind and walk away clearer. <strong>Intraflect reflects back what you actually said, so you can see it plainly, and leaves you one question for your next check-in.</strong> Week by week, your own voice, words and photos show you how you're changing.</p>
         <div class="cta-row">
@@ -374,10 +373,11 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
       <div class="hero-visual">
         <!-- Screen: Today / Home (current app, rendered at 3x) -->
         <div class="phone phone-shot">
-          <picture>
-            <source srcset="assets/screens/today.webp" type="image/webp">
-            <img src="assets/screens/today.jpg" width="1179" height="2556" alt="The Intraflect Today screen: yesterday's photo, the question you left yourself, and a Check in button." fetchpriority="high" decoding="async">
-          </picture>
+          <video class="js-screen-video" width="720" height="1562" muted loop playsinline preload="auto" poster="assets/screens/today.jpg"
+                 aria-label="A check-in in Intraflect: the logo appears, then the Today screen with yesterday's photo and the question you left yourself. Check in opens the recording screen, Done saves the recording, and Reflect on this shows your words, a short reflection and one question for your next check-in.">
+            <source src="assets/screens/hero.mp4" type="video/mp4">
+            <source src="assets/screens/hero.webm" type='video/webm; codecs="vp9"'>
+          </video>
         </div>
       </div>
     </div>
