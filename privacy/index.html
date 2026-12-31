@@ -48,6 +48,7 @@ h1 { font-size: 34px; line-height: 40px; letter-spacing: -0.9px; font-weight: 60
 .summary ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
 section { display: flex; flex-direction: column; gap: 12px; }
 h2 { font-size: 22px; line-height: 28px; letter-spacing: -0.3px; font-weight: 600; margin: 0; text-wrap: balance; }
+h3 { font-size: 17px; line-height: 25px; font-weight: 600; margin: 8px 0 0; }
 p { margin: 0; }
 ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
 .table-wrap { overflow-x: auto; }
@@ -81,63 +82,86 @@ a { color: inherit; }
     <a class="back" href="../">Back to home</a>
     </div>
     <h1>Privacy policy</h1>
-    <p class="meta">Beta version · Effective <span class="fill">[date]</span></p>
+    <p class="meta">Beta version · Effective 31 December 2026</p>
     <p class="lede">Intraflect is a place to hear yourself. What you say here is personal, so this page explains plainly what we keep, where it goes, and how you remove it.</p>
   </header>
 
   <div class="summary">
     <h2><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><rect x="1" y="7" width="12" height="9" rx="2" fill="currentColor"/><path d="M4 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" fill="none"/></svg>The short version</h2>
     <ul>
-      <li>Your recordings, words and photos are private to you. We don't sell them, show them to anyone, or use them for advertising.</li>
-      <li>Your voice recording and its transcript are sent to OpenAI only to write your transcript and reflection. OpenAI doesn't use them to train its models.</li>
-      <li>Your photos never go to an AI service and are never analysed.</li>
-      <li>You can delete any entry, or everything, from inside the app at any time.</li>
+      <li>Your recordings, photos, transcripts and reflections are stored on your phone, not on our servers.</li>
+      <li>If you agree, each recording and its transcript are sent through our server to OpenAI, only to write your transcript and reflection. We don't keep a copy, and OpenAI doesn't use them to train its models.</li>
+      <li>Your photos never leave your phone through Intraflect and are never analysed.</li>
+      <li>We don't sell your data or use it for advertising.</li>
+      <li>You can export or delete any of it from inside the app at any time.</li>
     </ul>
   </div>
 
   <section>
     <h2>Who is responsible</h2>
-    <p>Intraflect is made by <span class="fill">[your full name]</span>, <span class="fill">[business address]</span>, Czech Republic, Business ID (IČO) <span class="fill">[IČO]</span>. That's who decides how your data is used (the "controller" under GDPR). You can reach us at <a href="mailto:hello@intraflect.app">hello@intraflect.app</a>.</p>
+    <p>Intraflect is made by Michael Morales, Zimní 5205/4, Jihlava, Czech Republic, Business ID (IČO) 08539260. That's who decides how your data is used (the "controller" under GDPR). You can reach us at <a href="mailto:hello@intraflect.app">hello@intraflect.app</a>.</p>
   </section>
 
   <section>
     <h2>What we collect</h2>
+    <h3>Stored only on your phone</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th>What</th><th>Why</th></tr></thead>
         <tbody>
-          <tr><td>Voice recordings</td><td>So you can play back your check-ins and so they can be transcribed.</td></tr>
-          <tr><td>Transcripts</td><td>To show your words and to write the reflection and the question for your next check-in.</td></tr>
-          <tr><td>Reflections and questions</td><td>To show them to you, and to build your weekly reflection.</td></tr>
-          <tr><td>Photos (optional)</td><td>To show yesterday's photo at your next check-in. Skippable, and you can turn it off.</td></tr>
-          <tr><td>Account ID</td><td>An anonymous identifier created on first launch, so your entries stay yours. We don't ask for your name or email in the app.</td></tr>
-          <tr><td>Crash reports</td><td>Technical details when the app crashes (device model, iOS version, the error), so we can fix it. They don't contain your recordings or words.</td></tr>
+          <tr><td>Voice recordings</td><td>So you can play back your check-ins and have them transcribed.</td></tr>
+          <tr><td>Words and reflections</td><td>What you write, your transcripts, reflections and questions, so you can look back on them and see your weekly reflection.</td></tr>
+          <tr><td>Photos (optional)</td><td>To show your last photo at your next check-in, and as a profile picture if you add one.</td></tr>
+          <tr><td>First name (optional)</td><td>To greet you.</td></tr>
+          <tr><td>Your settings</td><td>Such as your reminder time and whether you've agreed to use OpenAI.</td></tr>
         </tbody>
       </table>
     </div>
+    <p>If you back up your iPhone with iCloud or a computer, that backup can include this data. Apple or your own settings control those backups, not us.</p>
+    <h3>Kept on our server</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>What</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Anonymous account ID</td><td>A random identifier, created the first time you ask for a reflection, so only the app on your phone can use the service as you. It has no name, email or password.</td></tr>
+          <tr><td>Usage counts</td><td>The random IDs of recent check-ins and how often each was sent, to apply fair-use limits. No words or audio.</td></tr>
+          <tr><td>Technical logs</td><td>Such as your IP address, the time of a request and any error, to keep the service secure and working.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>If you apply for the beta</h3>
+    <p>The sign-up form asks for your first name, your email, whether you use an iPhone, whether you journal, why you'd like to join and whether you have time to take part. We use your answers only to choose testers, send invites and contact you about the beta. They aren't linked to your anonymous account in the app.</p>
     <p>We don't use advertising or tracking tools, and we don't track you across other apps or websites.</p>
   </section>
 
   <section>
     <h2>Who processes it for us</h2>
     <ul>
-      <li><strong>Supabase</strong> stores your recordings, photos and entries in private storage, in <span class="fill">[region, e.g. the EU (Frankfurt)]</span>. Only your account can access them.</li>
-      <li><strong>OpenAI</strong> transcribes your recording and writes your reflection. It doesn't keep the audio after transcribing it. The transcript sent for the reflection may be kept by OpenAI for up to 30 days to detect misuse, then deleted. OpenAI doesn't use either to train its models.</li>
-      <li><strong>Sentry</strong> receives crash reports.</li>
-      <li><strong>Apple TestFlight</strong> handles beta installation and any feedback you send through it, under Apple's own privacy policy.</li>
+      <li><strong>OpenAI</strong> turns your recording into text and writes your reflection and question. It receives the recording or what you wrote, the transcript, the question you answered, your other check-ins from the same day and your questions from recent days. OpenAI says it doesn't keep the audio after transcribing it. It may keep the text for up to 30 days to detect misuse, or longer if the law requires it or to prevent harm. It doesn't use either to train its models.</li>
+      <li><strong>Supabase</strong> runs our server and database, which is in Frankfurt, Germany. Your recording and words pass through it on the way to OpenAI and back, and aren't saved there.</li>
+      <li><strong>Tally</strong>, a company based in Belgium, runs the beta sign-up form and stores the answers in Europe. It never receives anything from the app.</li>
+      <li><strong>Apple TestFlight</strong> handles beta installation, crash reports and any feedback you send through it, under Apple's own privacy policy. Apple shares those crash reports and feedback with us.</li>
     </ul>
-    <p>OpenAI and Sentry are based in the United States. Transfers there are covered by the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
+    <p>The AI also notes whether what you said suggests you may be in danger or struggling to cope. The app uses this only to offer you support options. That note is stored on your phone, and nobody is alerted.</p>
+    <p>OpenAI may process your data in the United States. Its data processing terms cover those transfers with recognised safeguards, such as the European Commission's standard contractual clauses.</p>
   </section>
 
   <section>
     <h2>Why we're allowed to use it</h2>
-    <p>We process your data to provide the app you asked for (GDPR Article 6(1)(b)). Because what you say can touch on your health or other sensitive parts of your life, we also ask for your explicit consent before your first check-in (Article 9(2)(a)). You can withdraw it at any time by deleting your account.</p>
+    <p>We process your data to provide the app you asked for (GDPR Article 6(1)(b)), and keep usage counts and technical logs because we have a legitimate interest in keeping the service secure and affordable to run (Article 6(1)(f)). If you apply for the beta, we use your answers because you agreed to it on the form (Article 6(1)(a)). You can change your mind at any time by writing to us.</p>
+    <p>What you say can touch on your health or other sensitive parts of your life, so we ask for your explicit consent before anything is sent to OpenAI (Article 9(2)(a)). You can withdraw that consent at any time in the app under You → Privacy &amp; data. Nothing more is sent after that, and you can still open, export and delete what you have.</p>
   </section>
 
   <section>
     <h2>How long we keep it</h2>
-    <p>Your entries stay until you delete them. When you delete an entry or your account, it's removed from the app straight away and from our backups within 30 days.</p>
-    <p>When the beta ends, we'll tell you whether your data can carry over to the public version. If you don't want it to, we'll delete it.</p>
+    <ul>
+      <li><strong>On your phone:</strong> until you delete an entry, delete everything, or remove the app. Copies in your own iPhone backups follow your backup settings.</li>
+      <li><strong>Anonymous account:</strong> until you use "Account and all data" under You → Privacy &amp; data. Removing the app from your phone doesn't delete this account, so do that first.</li>
+      <li><strong>Usage counts:</strong> cleared once they're more than two days old, the next time you ask for a reflection, or when you delete your account.</li>
+      <li><strong>Beta applications:</strong> until 30 days after the beta ends, or sooner if you ask us to delete yours.</li>
+      <li><strong>Technical logs:</strong> for a short time, then they're deleted automatically.</li>
+    </ul>
+    <p>Beta versions expire. Before the beta ends, we'll tell you how to move to the public version, and you can export everything first.</p>
   </section>
 
   <section>
@@ -145,7 +169,7 @@ a { color: inherit; }
     <ul>
       <li><strong>Delete</strong> any entry, recording or photo, or your whole account, in the app under You → Privacy &amp; data.</li>
       <li><strong>Export</strong> everything (audio, photos, transcripts and reflections) from the same place.</li>
-      <li><strong>Access, correct or restrict</strong> your data, or <strong>object</strong> to how we use it, by writing to us.</li>
+      <li><strong>Access, correct or restrict</strong> your data, or <strong>object</strong> to how we use it, by writing to us. We can't see what's on your phone, and because accounts are anonymous we may not be able to tell which one is yours.</li>
     </ul>
     <p>If you think we've handled your data wrongly, you can complain to the Czech Office for Personal Data Protection (ÚOOÚ) at uoou.gov.cz, or to the data protection authority where you live.</p>
   </section>
