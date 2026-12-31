@@ -128,8 +128,8 @@ html { scroll-padding-top: 96px; }
 .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
 .hero-copy { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .eyebrow { font-size: 15px; line-height: 22px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
-.hero h1 { font-size: clamp(44px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -0.04em; }
-.hero .lede { font-size: 21px; line-height: 31px; color: var(--muted); max-width: 30ch; }
+.hero h1 { font-size: clamp(38px, 5vw, 62px); line-height: 1.06; letter-spacing: -0.04em; }
+.hero .lede { font-size: 21px; line-height: 31px; color: var(--muted); max-width: 30ch; text-wrap: pretty; }
 .hero .lede strong { color: var(--ink); font-weight: 500; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 8px; }
 .cta-note { font-size: 13px; line-height: 18px; color: var(--muted); }
@@ -358,8 +358,8 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
     <div class="wrap">
       <div class="hero-copy">
         <p class="eyebrow">A daily encounter with yourself</p>
-        <h1 id="hero-title">A few minutes to hear yourself.</h1>
-        <p class="lede">Say what's on your mind and walk away clearer. <strong>Intraflect reflects back what you actually said, so you can see it plainly, and leaves you one question for your next check-in.</strong> Week by week, your own voice, words and photos show you how you're changing.</p>
+        <h1 id="hero-title">Somewhere inside you is a person you haven’t met yet.</h1>
+        <p class="lede">Speak for a few minutes about whatever's on your mind. <strong>Intraflect reflects back what you actually said, so you can see it plainly, and leaves you one question for your next <span style="white-space:nowrap">check-in.</span></strong> Week by week, your own voice, words and photos show you who you're becoming.</p>
         <div class="cta-row">
           <a class="btn btn-primary js-get" href="#beta">
             <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><rect x="4" y="0" width="8" height="12" rx="4" fill="currentColor"/><path d="M1 8.5a7 7 0 0 0 14 0M8 15.5V18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
@@ -532,7 +532,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Intraflect</span>
+    <span>© 2027 Intraflect</span>
     <nav aria-label="Footer">
       <a href="privacy/">Privacy policy</a>
       <a href="mailto:hello@intraflect.app">hello@intraflect.app</a>
