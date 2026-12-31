@@ -220,7 +220,7 @@ section { padding-block: 96px; }
 .promise { border-top: 1px solid var(--hair); }
 .promise .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
 .promise h2 { font-size: clamp(30px, 3.8vw, 42px); line-height: 1.1; letter-spacing: -0.03em; }
-.promise-body { display: flex; flex-direction: column; gap: 18px; font-size: 19px; line-height: 29px; color: var(--muted); max-width: 52ch; }
+.promise-body { display: flex; flex-direction: column; gap: 18px; font-size: 19px; line-height: 29px; color: var(--muted); max-width: 52ch; letter-spacing: -0.01em; }
 .promise-body strong { color: var(--ink); font-weight: 500; }
 
 /* how it works */
@@ -359,7 +359,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
       <div class="hero-copy">
         <p class="eyebrow">A daily encounter with yourself</p>
         <h1 id="hero-title">Somewhere inside you is a person you haven’t met yet.</h1>
-        <p class="lede">Speak for a few minutes about whatever's on your mind. <strong>Intraflect reflects back what you actually said, so you can see it plainly, and leaves you one question for your next <span style="white-space:nowrap">check-in.</span></strong> Week by week, your own voice, words and photos show you who <span style="white-space:nowrap">you're becoming.</span></p>
+        <p class="lede">Speak for a few minutes about whatever's on your mind. <strong>Intraflect reflects back what you actually said and leaves you one question for your next <span style="white-space:nowrap">check-in.</span></strong> Over time, meet who you're becoming, <span style="white-space:nowrap">in your own words.</span></p>
         <div class="cta-row">
           <a class="btn btn-primary js-get" href="#beta">
             <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><rect x="4" y="0" width="8" height="12" rx="4" fill="currentColor"/><path d="M1 8.5a7 7 0 0 0 14 0M8 15.5V18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
@@ -386,11 +386,11 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
   <!-- PROMISE -->
   <section class="promise" aria-labelledby="promise-title">
     <div class="wrap">
-      <h2 id="promise-title">Journaling asks you to write. Most of us think out loud.</h2>
+      <h2 id="promise-title">Some things are easier to say than to write.</h2>
       <div class="promise-body">
-        <p>Blank pages, prompts and streaks turn reflection into homework. So most journals end up abandoned by February.</p>
-        <p><strong>Intraflect is quieter than that.</strong> You talk for a few minutes, or as long as you need, the way you'd talk to a friend on a walk. No blank page, no performing, nothing to keep up.</p>
-        <p>What you get back is short and specific: what you actually said, noticed, and one question to take into your next check-in. <strong>You stay the main character.</strong> The AI just helps you listen.</p>
+        <p>If you've tried keeping a journal, you may know how it goes. You miss a few days, the blank page gets harder to face, and eventually <span style="white-space:nowrap">you stop.</span></p>
+        <p><strong>With Intraflect, you talk instead.</strong> Say what's on your mind for a few minutes, and you'll get a short reflection on what you said, with one question to think about before <span style="white-space:nowrap">next time.</span></p>
+        <p>Your recordings stay on your phone, so months from now you can go back and hear how you <span style="white-space:nowrap">sounded today.</span></p>
       </div>
     </div>
   </section>
@@ -400,7 +400,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
     <div class="wrap">
       <div class="section-head">
         <h2 id="how-title">Speak. Reflect. Return.</h2>
-        <p>Three steps, a few minutes a day, whenever you feel like it. Skip a day and nothing breaks.</p>
+        <p>It only takes a few minutes. If you miss a day, pick it up again whenever you're ready.</p>
       </div>
 
       <div class="steps">
@@ -459,7 +459,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
   <section aria-labelledby="for-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="for-title">Made for people who want to understand themselves, not optimise themselves.</h2>
+        <h2 id="for-title">For people who want to understand themselves a little better.</h2>
       </div>
       <div class="for-grid">
         <div class="for-card">
@@ -471,7 +471,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
           <p>You work things out by saying them, on walks, in voice notes, to whoever will listen. Now you can listen to yourself.</p>
         </div>
         <div class="for-card">
-          <h3>You're in a season of change</h3>
+          <h3>A lot is changing for you</h3>
           <p>A new job, a move, a loss, a decision. Hearing how you sounded last month shows you how far you've come.</p>
         </div>
       </div>
@@ -487,7 +487,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
       </div>
       <ul class="not-list">
         <li><b>Streaks</b><span>Skip a day, a week, a month. You're always welcome back.</span></li>
-        <li><b>A chatbot</b><span>No conversation to keep up. You speak, it reflects once, and you're done.</span></li>
+        <li><b>A chatbot</b><span>There's no back-and-forth. You talk, read a short reflection, and get on with your day.</span></li>
         <li><b>Advice</b><span>It reflects what you said and asks rather than assumes. It never tells you what to do.</span></li>
         <li><b>Mood scores</b><span>No charts rating your feelings. Just your own words, over time.</span></li>
         <li><b>Face analysis</b><span>Your photo is a record of you on that day. It's never analysed.</span></li>
@@ -518,8 +518,8 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
   <section class="final" id="beta" aria-labelledby="final-title">
     <div class="wrap">
       <svg width="25" height="36" viewBox="0 0 30 42.8" aria-hidden="true"><circle cx="5" cy="9.64" r="5" fill="currentColor"/><rect x="0" y="18.1" width="10" height="20" rx="5" fill="currentColor"/><rect x="20" y="0" width="10" height="42.8" rx="5" fill="currentColor"/></svg>
-      <h2 id="final-title">Start hearing yourself.</h2>
-      <p class="js-final-copy">We're inviting a small group to try Intraflect for a limited time, with a limited number of spots available. It's free during the beta, and your honest feedback shapes what it becomes.</p>
+      <h2 id="final-title">Make space to meet yourself.</h2>
+      <p class="js-final-copy">We're inviting a small group to try Intraflect for a limited time. It's free during the beta, and your honest feedback will help <span style="white-space:nowrap">shape it.</span></p>
       <div class="cta-row">
         <a class="btn btn-primary js-get js-signup" href="https://tally.so/r/BEZ5YN">
           <span class="js-get-label">Apply for the beta</span>
