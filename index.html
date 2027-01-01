@@ -11,7 +11,8 @@
 <meta property="og:url" content="https://intraflect.app/">
 <meta name="theme-color" content="#FBFBFB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#252322" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/brand/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,7 +128,6 @@ html { scroll-padding-top: 96px; }
 .hero { padding-block: 40px 96px; }
 .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
 .hero-copy { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
-.eyebrow { font-size: 15px; line-height: 22px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
 .hero h1 { font-size: clamp(38px, 5vw, 62px); line-height: 1.06; letter-spacing: -0.04em; }
 .hero .lede { font-size: 21px; line-height: 31px; color: var(--muted); max-width: 40ch; letter-spacing: -0.012em; }
 .hero .lede strong { color: var(--ink); font-weight: 500; }
@@ -357,7 +357,6 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
   <section class="hero" aria-labelledby="hero-title" style="padding-top:40px">
     <div class="wrap">
       <div class="hero-copy">
-        <p class="eyebrow">A daily encounter with yourself</p>
         <h1 id="hero-title">Somewhere inside you is a person you haven’t met yet.</h1>
         <p class="lede">Speak for a few minutes about whatever's on your mind. <strong>Intraflect reflects back what you actually said and leaves you one question for your next <span style="white-space:nowrap">check-in.</span></strong> Over time, meet who you're becoming, <span style="white-space:nowrap">in your own words.</span></p>
         <div class="cta-row">
@@ -532,7 +531,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 
 <footer>
   <div class="wrap">
-    <span>© 2027 Intraflect</span>
+    <span>© 2027 Intraflect · <span style="white-space:nowrap">A daily encounter with yourself</span></span>
     <nav aria-label="Footer">
       <a href="privacy/">Privacy policy</a>
       <a href="mailto:hello@intraflect.app">hello@intraflect.app</a>
