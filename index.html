@@ -318,7 +318,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
   .privacy-band { padding: 40px 28px; }
 }
 @media (max-width: 560px) {
-  .nav-links a:not(.btn) { display: none; }
+  .nav-links a:not(.btn), .nav-more { display: none; }
   .hero { padding-block: 16px 64px; }
   section { padding-block: 72px; }
   .section-head { margin-bottom: 40px; }
@@ -347,7 +347,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
     <nav class="nav-links" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#privacy">Privacy</a>
-      <a class="btn btn-primary btn-small js-get" href="#beta">Join the beta</a>
+      <a class="btn btn-primary btn-small js-get" href="https://tally.so/r/BEZ5YN"><span>Apply<span class="nav-more"> for the beta</span></span></a>
     </nav>
   </div>
 </header>
@@ -360,13 +360,13 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
         <h1 id="hero-title">Somewhere inside you is a person you haven’t met yet.</h1>
         <p class="lede">Speak for a few minutes about whatever's on your mind. <strong>Intraflect reflects back what you actually said and leaves you one question for your next <span style="white-space:nowrap">check-in.</span></strong> Over time, meet who you're becoming, <span style="white-space:nowrap">in your own words.</span></p>
         <div class="cta-row">
-          <a class="btn btn-primary js-get" href="#beta">
+          <a class="btn btn-primary js-get" href="https://tally.so/r/BEZ5YN">
             <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><rect x="4" y="0" width="8" height="12" rx="4" fill="currentColor"/><path d="M1 8.5a7 7 0 0 0 14 0M8 15.5V18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
-            <span class="js-get-label">Join the beta</span>
+            <span class="js-get-label">Apply for the beta</span>
           </a>
           <a class="btn btn-ghost" href="#how">See how it works</a>
         </div>
-        <p class="cta-note js-get-note">Private by default · Limited beta spots available</p>
+        <p class="cta-note js-get-note">Free during the beta · iPhone only · Takes two minutes</p>
       </div>
 
       <div class="hero-visual">
@@ -520,7 +520,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
       <h2 id="final-title">Make space to meet yourself.</h2>
       <p class="js-final-copy">We're inviting a small group to try Intraflect for a limited time. It's free during the beta, and your honest feedback will help <span style="white-space:nowrap">shape it.</span></p>
       <div class="cta-row">
-        <a class="btn btn-primary js-get js-signup" href="https://tally.so/r/BEZ5YN">
+        <a class="btn btn-primary js-get" href="https://tally.so/r/BEZ5YN">
           <span class="js-get-label">Apply for the beta</span>
         </a>
       </div>
@@ -541,7 +541,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 
 <script>
   /* When the app is live, paste its App Store link here.
-     Every "Join the beta" button then becomes "Download on the App Store". */
+     Every "Apply for the beta" button then becomes "Download on the App Store". */
   var APP_STORE_URL = "";
 
   if (APP_STORE_URL) {
@@ -554,9 +554,6 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
     document.querySelectorAll(".js-get-note").forEach(function (n) { n.textContent = "Private by default"; });
     var copy = document.querySelector(".js-final-copy");
     if (copy) copy.textContent = "A few minutes, whenever you want them.";
-  } else {
-    /* During the beta, the top buttons scroll to the signup section. */
-    document.querySelectorAll(".js-get:not(.js-signup)").forEach(function (a) { a.href = "#beta"; });
   }
 </script>
 <script>
