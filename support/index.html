@@ -70,6 +70,13 @@ a { color: inherit; }
 .wordmark { display: block; width: 120px; height: 21px; background: currentColor;
   -webkit-mask: url("../assets/brand/wordmark.png") center / contain no-repeat;
           mask: url("../assets/brand/wordmark.png") center / contain no-repeat; }
+/* Questions and answers: the app's pairing of a strong headline with quieter text under it. */
+.faq { gap: 4px; }
+.faq h2 { margin-bottom: 4px; }
+.faq h3 { font-size: 18px; line-height: 26px; letter-spacing: -0.3px; margin: 16px 0 0; }
+.faq p { font-size: 16px; line-height: 24px; color: var(--muted); }
+.faq p strong, .faq p a { color: var(--ink); font-weight: 500; }
+.faq h3 + p + p { margin-top: 16px; }
 </style>
 </head>
 <body>
@@ -92,7 +99,7 @@ a { color: inherit; }
     <p>This inbox isn't watched around the clock, and Intraflect isn't a crisis service. In the app, open the You section and tap <strong>If things feel heavy</strong> to find people you can talk to. You can also find a free helpline where you are at <a href="https://findahelpline.com/">findahelpline.com</a>. If you're in danger right now, call your local emergency number.</p>
   </section>
 
-  <section>
+  <section class="faq">
     <h2>Check-ins and reflections</h2>
     <h3>My reflection didn't finish</h3>
     <p>Your recording is safe on your phone. Check your connection, then tap <strong>Try again</strong> on the Today screen.</p>
@@ -104,7 +111,7 @@ a { color: inherit; }
     <p>No. There are no streaks. Miss a day or a week, and everything will still be there.</p>
   </section>
 
-  <section>
+  <section class="faq">
     <h2>Keeping your check-ins safe</h2>
     <h3>Where are they stored?</h3>
     <p>On your phone, not on our servers. That also means we can't recover them for you.</p>
@@ -116,7 +123,7 @@ a { color: inherit; }
     <p>Your check-ins are deleted with it, so export them first.</p>
   </section>
 
-  <section>
+  <section class="faq">
     <h2>Privacy and your account</h2>
     <h3>How do I delete one check-in?</h3>
     <p>Open it in Journey, scroll to the bottom, then press and hold <strong>Hold to delete this check-in</strong>.</p>
